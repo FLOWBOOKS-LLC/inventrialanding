@@ -78,25 +78,6 @@ VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX npm run build
 2. Render it in `src/app/App.tsx` (the route is picked up automatically by the router).
 3. Run `npm run build` — the HTML document, sitemap entry and head tags are generated for you.
 
-## Backend (Express + Remita)
+## API
 
-An Express backend scaffold is available in `backend/` for payment integration.
-
-### Run backend locally
-
-```bash
-cd backend
-npm install
-cp .env.example .env
-npm run dev
-```
-
-Default backend URL: `http://localhost:4000`
-
-### Remita endpoints
-
-- `GET /health`
-- `GET /api/payments/remita/health`
-- `POST /api/payments/remita/initiate`
-- `GET /api/payments/remita/verify/:rrr`
-- `POST /api/payments/remita/webhook`
+Payments, the site CMS, compliance assessments, and the Calendly webhook are served by the FlowBooks API. In local dev, Vite proxies `/api/payments`, `/api/site`, `/api/assessments`, and `/api/integrations` to that API.

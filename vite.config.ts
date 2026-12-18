@@ -49,6 +49,30 @@ export default defineConfig(({ mode }) => {
             })
           },
         },
+        '/api/assessments': {
+          target: proxyTarget,
+          changeOrigin: true,
+          secure: false,
+          rewrite: (p) => `${basePath}${p}`,
+          configure: (proxyServer) => {
+            proxyServer.on('proxyReq', (proxyReq) => {
+              proxyReq.removeHeader('origin')
+              proxyReq.removeHeader('referer')
+            })
+          },
+        },
+        '/api/integrations': {
+          target: proxyTarget,
+          changeOrigin: true,
+          secure: false,
+          rewrite: (p) => `${basePath}${p}`,
+          configure: (proxyServer) => {
+            proxyServer.on('proxyReq', (proxyReq) => {
+              proxyReq.removeHeader('origin')
+              proxyReq.removeHeader('referer')
+            })
+          },
+        },
       },
     },
   }

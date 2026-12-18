@@ -11,13 +11,17 @@ export type ComplianceAssessmentPayload = {
   declaration: Record<string, string>;
 };
 
-function backendBaseUrl() {
-  const fromEnv = import.meta.env.VITE_BACKEND_URL as string | undefined;
-  return (fromEnv && fromEnv.trim()) || "http://localhost:4000";
+/** Empty = same-origin `/api/assessments` (Vite → flowbooks_api). */
+function assessmentApiBase() {
+  const fromEnv = import.meta.env.VITE_ASSESSMENT_API_URL as string | undefined;
+  if (fromEnv != null && String(fromEnv).trim() !== "") {
+    return String(fromEnv).trim().replace(/\/$/, "");
+  }
+  return "";
 }
 
 export async function submitComplianceAssessment(payload: ComplianceAssessmentPayload) {
-  const resp = await fetch(`${backendBaseUrl()}/api/assessments/compliance`, {
+  const resp = await fetch(`${assessmentApiBase()}/api/assessments/compliance`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
